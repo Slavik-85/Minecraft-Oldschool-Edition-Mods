@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+}
+
+group = "dev.oldschool"
+version = "1.0.0"
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs '../loader/build/libs'
+    }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(8) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../loader/src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+}
+
+dependencies {
+    compileOnly platform("org.lwjgl:lwjgl-bom:3.3.3")
+    compileOnly "org.lwjgl:lwjgl"
+    compileOnly "org.lwjgl:lwjgl-glfw"
+}
+
+jar {
+    archiveBaseName.set("NoDurabilityMod")
+    archiveClassifier.set("")
+    duplicatesStrategy = 'include'
+}

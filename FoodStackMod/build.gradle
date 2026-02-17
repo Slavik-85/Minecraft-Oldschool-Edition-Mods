@@ -1,0 +1,36 @@
+plugins {
+    id 'java'
+}
+
+group = "dev.oldschool"
+version = "1.0.0"
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(8) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../loader/src/main/java']
+        }
+        resources {
+            srcDirs = ['src/main/resources']
+        }
+    }
+}
+
+jar {
+    archiveBaseName.set("FoodStackMod")
+    archiveClassifier.set("")
+    duplicatesStrategy = 'include'
+}

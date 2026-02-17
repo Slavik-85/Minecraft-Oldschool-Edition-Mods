@@ -1,0 +1,38 @@
+plugins {
+    id 'java'
+}
+
+group = "com.example"
+version = "1.0.0"
+
+repositories {
+    mavenCentral()
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(8) }
+}
+
+dependencies {
+    // OldschoolReforged API - compile only (provided at runtime by the agent)
+    compileOnly files('libs/OldschoolReforged-1.0.0.jar')
+}
+
+jar {
+    archiveBaseName.set("MyMod")
+    archiveClassifier.set("")
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    // Include mod.json in the JAR automatically from resources
+    // from('src/main/resources') {
+    //    include 'mod.json'
+    // }
+}
+
+tasks.register("runSmoke", JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass.set("mdk.SmokeTest")
+}
