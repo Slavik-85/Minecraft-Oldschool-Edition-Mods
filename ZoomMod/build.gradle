@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(8)
+    }
+}
+
+// Java 8 bytecode (works with your game Java 8 runtime)
+tasks.withType(JavaCompile).configureEach {
+    sourceCompatibility = "1.8"
+    targetCompatibility = "1.8"
+}
+
+dependencies {
+    // Your loader API jar (adjust filename/path if different)
+    compileOnly files("..\\loader\\build\\libs\\OldschoolLoader-1.0.0.jar")
+
+    // LWJGL 3 for compiling GLFW usage (match your Prism log: 3.3.3)
+    compileOnly platform("org.lwjgl:lwjgl-bom:3.3.3")
+    compileOnly "org.lwjgl:lwjgl"
+    compileOnly "org.lwjgl:lwjgl-glfw"
+}
